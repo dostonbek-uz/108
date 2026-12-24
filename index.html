@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>108 — Karta o'yini</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1512; --ink2:#0f1e18; --panel:#12241c; --line:#22392f;
+  --felt:#155940; --felt2:#0c3b29;
+  --ivory:#f7f3e6; --txt:#eef3ec; --dim:#94a89b;
+  --gold:#d9a441; --gold2:#b07f24;
+  --rose:#c8353f; --blk:#20242b;
+  --ok:#4cc38a; --warn:#e5484d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 800px at 50% -200px,#123527 0%,var(--ink) 60%);
+  color:var(--txt); font-family:Manrope,system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  min-height:100dvh; overflow-x:hidden;
+}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Manrope,sans-serif}
+button{font-family:inherit;border:0;cursor:pointer}
+input,select{font-family:inherit}
+.scr{display:none;min-height:100dvh}
+.scr.on{display:flex;flex-direction:column}
+
+/* ---------- Home ---------- */
+#scr-home{align-items:center;justify-content:center;padding:24px}
+.logoCard{
+  width:120px;height:168px;border-radius:14px;background:var(--ivory);
+  box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.08);
+  position:relative;transform:rotate(-4deg);margin-bottom:26px;
+}
+.logoCard::after{
+  content:"";position:absolute;inset:7px;border-radius:9px;
+  border:2px solid var(--gold);opacity:.9;
+  background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(217,164,65,.14) 7px 8px);
+}
+.logoCard b{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;color:#173a2b;z-index:1;
+}
+.logoCard i{position:absolute;font-style:normal;color:var(--rose);font-size:18px;z-index:1}
+.logoCard i.a{top:8px;left:10px}.logoCard i.b{bottom:8px;right:10px;transform:rotate(180deg)}
+#scr-home h1{font-size:40px;font-weight:800;letter-spacing:.5px}
+#scr-home .sub{color:var(--dim);margin:6px 0 28px;font-size:15px}
+.form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.inp{
+  width:100%;padding:14px 16px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);color:var(--txt);font-size:16px;outline:none;
+}
+.inp:focus{border-color:var(--gold)}
+.btn{
+  padding:15px 18px;border-radius:12px;font-weight:800;font-size:16px;
+  background:var(--gold);color:#241a05;box-shadow:0 6px 18px rgba(217,164,65,.25);
+  transition:transform .06s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:10px 14px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}
+.row .inp{flex:1}
+.hr{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px;margin:6px 0}
+.hr::before,.hr::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- Lobby ---------- */
+#scr-lobby{padding:24px;align-items:center;gap:18px}
+.codeBox{margin-top:26px;text-align:center}
+.codeBox .lbl{color:var(--dim);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.codeBox .code{
+  font-family:"Bricolage Grotesque";font-size:56px;font-weight:800;letter-spacing:14px;
+  padding-left:14px;color:var(--gold);text-shadow:0 4px 24px rgba(217,164,65,.35);
+}
+.card-list{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.pl:last-child{border-bottom:0}
+.pl .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+.pl .dot.off{background:var(--warn)}
+.pl .tagme{font-size:11px;color:var(--gold);border:1px solid var(--gold2);border-radius:6px;padding:1px 6px}
+.pl .crown{font-size:14px}
+.kickB{
+  background:none;color:var(--warn);font-size:18px;font-weight:800;
+  padding:2px 8px;border-radius:8px;border:1px solid transparent;
+}
+.kickB:active{border-color:var(--warn)}
+.hostCtl{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.hostCtl .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rulesBox{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.rulesBox b{color:var(--gold);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.rulesBox label{display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.35}
+.rulesBox input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);flex:0 0 auto}
+.note{color:var(--dim);font-size:13px;text-align:center;line-height:1.5;max-width:340px}
+
+/* ---------- Game ---------- */
+#scr-game{padding:10px 12px calc(14px + env(safe-area-inset-bottom));gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--dim)}
+.top .rc{font-family:"Bricolage Grotesque";font-weight:700;color:var(--txt);letter-spacing:2px}
+
+/* opponents — straight row at top, card backs visible */
+.opps{display:flex;justify-content:center;gap:14px;overflow-x:auto;padding:6px 2px}
+.opp{
+  flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:9px 14px 8px;min-width:112px;position:relative;text-align:center;
+}
+.opp.turn{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 4px 18px rgba(217,164,65,.25)}
+.opp .nm{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;margin:0 auto}
+.fan{display:flex;justify-content:center;align-items:center;height:36px;margin:6px 0 3px}
+.mini{
+  width:23px;height:33px;border-radius:4px;background:#7d1f28;
+  border:2px solid rgba(247,243,230,.85);box-shadow:0 2px 4px rgba(0,0,0,.4);
+  margin-left:-15px;flex:0 0 auto;
+  background-image:repeating-linear-gradient(45deg,#a4303c 0 4px,#8c242f 4px 8px);
+}
+.mini:first-child{margin-left:0}
+.fan .zero{color:var(--dim);font-size:12px}
+.fanN{font-size:11px;color:var(--dim);margin-left:5px}
+.opp .st{color:var(--dim);font-size:12px}
+.opp .bdg{position:absolute;top:-8px;right:-5px;font-size:15px}
+.opp .kickX{
+  position:absolute;top:-9px;left:-7px;width:22px;height:22px;border-radius:50%;
+  background:var(--warn);color:#fff;font-size:12px;font-weight:800;line-height:22px;padding:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+
+/* felt table: stock on left wall, big discard in center */
+.felt{
+  position:relative;border-radius:26px;
+  background:radial-gradient(ellipse at 50% 30%,var(--felt) 0%,var(--felt2) 85%);
+  border:1px solid #1e6b4d;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.35);
+  padding:24px 16px;display:flex;align-items:center;justify-content:center;
+  min-height:270px;
+}
+.felt::after{content:"";position:absolute;inset:9px;border-radius:19px;border:1.5px dashed rgba(217,164,65,.4);pointer-events:none}
+.stockZone{position:absolute;left:22px;top:50%;transform:translateY(-50%);z-index:2}
+.pile{position:relative;width:78px;height:113px}
+.back{
+  position:absolute;inset:0;border-radius:10px;background:#7d1f28;
+  box-shadow:0 4px 10px rgba(0,0,0,.4), inset 0 0 0 3px rgba(247,243,230,.9);
+}
+.back::after{content:"";position:absolute;inset:7px;border-radius:6px;
+  background:repeating-linear-gradient(45deg,#a4303c 0 6px,#8c242f 6px 12px);
+  border:1px solid rgba(247,243,230,.7)}
+.back.b2{transform:translate(3px,-3px)}
+.back.b3{transform:translate(6px,-6px)}
+.pile .cnt{
+  position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  background:var(--ink2);border:1px solid var(--line);color:var(--txt);
+  font-size:13px;font-weight:800;border-radius:20px;padding:2px 10px;z-index:3;
+}
+@keyframes pulse{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-50%) scale(1.05)}}
+.stockZone.canDraw{cursor:pointer;animation:pulse 1.4s infinite}
+.stockZone.canDraw .back{box-shadow:0 0 0 3px var(--gold),0 4px 14px rgba(0,0,0,.45)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:12px;z-index:1}
+#topCard{min-width:110px;min-height:160px;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;gap:8px;align-items:center}
+.suitChip{
+  background:var(--ivory);color:#173a2b;font-weight:800;border-radius:20px;
+  padding:5px 14px;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+.suitChip.red{color:var(--rose)}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.penChip{
+  background:var(--warn);color:#fff;font-weight:800;border-radius:20px;
+  padding:5px 14px;font-size:15px;animation:pulse2 1s infinite;display:none;
+}
+
+/* cards — bigger */
+.card{
+  width:133px;height:192px;border-radius:10px;background:var(--ivory);
+  box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.07);
+  position:relative;flex:0 0 auto;user-select:none;transition:transform .12s ease,box-shadow .12s ease;
+}
+.card .c1,.card .c2{position:absolute;font-size:22px;font-weight:800;line-height:1;display:flex;flex-direction:column;align-items:center}
+.card .c1{top:6px;left:7px}
+.card .c2{bottom:6px;right:7px;transform:rotate(180deg)}
+.card .c1 i,.card .c2 i{font-style:normal;font-size:18px}
+.card .midS{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:66px}
+.card .midS svg{width:72%;height:72%}
+.card.red{color:var(--rose)}
+.card.blk{color:var(--blk)}
+.card.ok{transform:translateY(-14px);box-shadow:0 0 0 3px var(--gold),0 10px 20px rgba(0,0,0,.4);cursor:pointer}
+@media(hover:hover){
+  .hand .card:hover{transform:translateY(-8px) scale(1.09);z-index:5}
+  .hand .card.ok:hover{transform:translateY(-24px) scale(1.09)}
+}
+.card.drawn::before{content:"yangi";position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.card.sm{width:46px;height:67px;border-radius:6px}
+.card.sm .midS{font-size:23px}
+.card.sm .c1,.card.sm .c2{font-size:10px}
+.card.sm .c1 i,.card.sm .c2 i{font-size:9px}
+.card.topc{width:110px;height:160px;border-radius:12px}
+.card.topc .midS{font-size:62px}
+.card.topc .c1,.card.topc .c2{font-size:20px}
+.card.topc .c1 i,.card.topc .c2 i{font-size:16px}
+.card.fill{width:100%;height:100%}
+.card .cimg{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:fill;z-index:2;background:#fff}
+
+/* flying animation */
+.flyC{position:fixed;z-index:80;transition:transform .3s cubic-bezier(.35,.7,.3,1),opacity .3s;pointer-events:none;will-change:transform}
+.dealing #hand .card{visibility:hidden}
+.dealing .fan .mini{visibility:hidden}
+.backS{width:100%;height:100%;border-radius:10px;background:#7d1f28;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(247,243,230,.9);position:relative}
+.backS::after{content:"";position:absolute;inset:6px;border-radius:6px;
+  background:repeating-linear-gradient(45deg,#a4303c 0 5px,#8c242f 5px 10px);
+  border:1px solid rgba(247,243,230,.7)}
+
+.status{text-align:center;font-weight:700;font-size:15px;min-height:22px}
+.status.mine{color:var(--gold)}
+.msg{color:var(--dim);font-size:13px;text-align:center;min-height:18px}
+.handWrap{margin-top:auto;padding-bottom:36px}
+.meBar{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--dim);padding:0 4px 6px}
+.meBar b{color:var(--txt)}
+.hand{
+  display:flex;overflow-x:auto;padding:20px 6px 8px;
+  border-top:1px solid var(--line);
+}
+.hand .card:hover{z-index:60}
+.hand:empty::after{content:"Kartalar yo'q";color:var(--dim);font-size:13px;margin:auto}
+.acts{display:flex;gap:10px;justify-content:center;padding-top:8px}
+
+@media(max-width:560px){
+  .card{width:96px;height:139px}
+  .card .c1,.card .c2{font-size:18px}
+  .card .c1 i,.card .c2 i{font-size:14px}
+  .card .midS{font-size:48px}
+  .card.topc{width:88px;height:128px}
+  .card.topc .midS{font-size:46px}
+  .card.topc .c1,.card.topc .c2{font-size:15px}
+  .card.topc .c1 i,.card.topc .c2 i{font-size:12px}
+  .pile{width:58px;height:84px}
+  #topCard{min-width:88px;min-height:128px}
+  .stockZone{left:10px}
+  .felt{min-height:200px;padding:16px 10px}
+  .handWrap{padding-bottom:14px}
+  .opp{min-width:96px;padding:7px 10px 6px}
+}
+
+/* ---------- Modals ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(5,10,8,.72);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:90;backdrop-filter:blur(3px);
+}
+.modal.on{display:flex}
+.mbox{
+  width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;
+  max-height:85dvh;overflow-y:auto;
+}
+.mbox h2{font-size:20px}
+.suitGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.suitBtn{
+  padding:18px 10px;border-radius:14px;background:var(--ivory);font-weight:800;font-size:17px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;color:#20242b;
+}
+.suitBtn span{font-size:30px;line-height:1}
+.suitBtn.red{color:var(--rose)}
+.scoreT{width:100%;border-collapse:collapse;font-size:14px}
+.scoreT td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.scoreT tr:last-child td{border-bottom:0}
+.scoreT .r{text-align:right;font-weight:800}
+.loserCards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.big{font-size:26px;text-align:center}
+.gold{color:var(--gold)}
+.rules{font-size:13.5px;line-height:1.65;color:#cfe0d5}
+.rules b{color:var(--gold)}
+.rules p{margin-bottom:8px}
+.cbubble{position:fixed;z-index:75;background:var(--ivory);color:#173a2b;font-size:13px;font-weight:600;padding:7px 11px;border-radius:12px;max-width:180px;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:0;transition:opacity .18s ease;pointer-events:none;word-break:break-word}
+.cbubble.show{opacity:1}
+.cbubble::after{content:"";position:absolute;left:16px;bottom:-6px;border:6px solid transparent;border-top-color:var(--ivory);border-bottom:0}
+.cbubble.down::after{bottom:auto;top:-6px;border:6px solid transparent;border-bottom-color:var(--ivory);border-top:0}
+#chatFab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--gold);font-size:23px;z-index:70;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none;align-items:center;justify-content:center}
+#chatBadge{position:absolute;top:-4px;right:-4px;background:var(--warn);color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px;display:none}
+#chatPanel{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 24px));height:min(430px,62dvh);background:var(--panel);border:1px solid var(--line);border-radius:16px;z-index:71;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#chatPanel.on{display:flex}
+.chHead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:800}
+.chR{margin-left:auto;display:flex;align-items:center;gap:6px}
+.chHead .x{background:none;color:var(--dim);font-size:18px;padding:2px 6px}
+#chatMsgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
+.cmsg{max-width:86%;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13.5px;align-self:flex-start;word-break:break-word}
+.cmsg b{display:block;font-size:11px;color:var(--gold);margin-bottom:2px}
+.cmsg.me{align-self:flex-end;background:#23331f}
+.chIn{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chIn input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:var(--ink2);border:1px solid var(--line);color:var(--txt);font-size:14px;outline:none}
+.chIn input:focus{border-color:var(--gold)}
+.chIn button{width:46px;border-radius:10px;background:var(--gold);font-size:16px;font-weight:800}
+#voiceBar{position:fixed;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;z-index:70}
+#voiceBar.on{display:flex}
+.vbtn{width:54px;height:54px;border-radius:50%;font-size:21px;border:1px solid var(--line);background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.vbtn.sm2{width:36px;height:36px;font-size:15px;box-shadow:none;border-radius:10px}
+.vbtn.act{background:var(--ok);border-color:var(--ok)}
+.vbtn.offR{background:var(--warn);border-color:var(--warn)}
+#toast{
+  position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);
+  background:#1c2b23;border:1px solid var(--line);color:var(--txt);
+  padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;
+  transition:all .25s ease;pointer-events:none;z-index:99;white-space:nowrap;max-width:92vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#busy{position:fixed;inset:0;background:rgba(5,10,8,.8);display:none;align-items:center;justify-content:center;z-index:98;color:var(--dim);font-weight:700}
+#busy.on{display:flex}
+.waiting{color:var(--dim);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div class="scr on" id="scr-home">
+  <div class="logoCard"><i class="a">♥</i><b>108</b><i class="b">♥</i></div>
+  <h1>108</h1>
+  <div class="sub">Karta o'yini — do'stlar bilan onlayn</div>
+  <div class="form">
+    <input class="inp" id="inName" maxlength="14" placeholder="Ismingiz" autocomplete="off">
+    <button class="btn" id="btnCreate">Xona yaratish</button>
+    <button class="btn ghost" id="btnAI">🤖 AI bilan o'ynash</button>
+    <div class="hr">yoki</div>
+    <div class="row">
+      <input class="inp" id="inCode" maxlength="4" placeholder="Xona kodi" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px">
+      <button class="btn ghost" id="btnJoin">Kirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOBBY ============ -->
+<div class="scr" id="scr-lobby">
+  <div class="codeBox">
+    <div class="lbl">Xona kodi</div>
+    <div class="code" id="lbCode">····</div>
+    <button class="btn ghost sm" id="btnShare" style="margin-top:6px">Havolani ulashish</button>
+  </div>
+  <div class="card-list" id="lbPlayers"></div>
+  <div class="waiting" id="lbRules" style="display:none"></div>
+  <div class="hostCtl" id="hostCtl" style="display:none">
+    <div class="rulesBox">
+      <b>Qo'shimcha qoidalar</b>
+      <label><input type="checkbox" id="r6"> 6 — jarima kartasi (+1), orqasini yopish yo'q</label>
+      <label><input type="checkbox" id="rkq"> Qarg'a karol (K♠) — 5 ta ko'tartiradi, to'xtatib bo'lmaydi</label>
+      <label><input type="checkbox" id="rdq"> Qarg'a dama (D♠) bilan tugatsa: −40 ochko</label>
+    </div>
+    <div class="line">
+      <span>O'yinchilar soni</span>
+      <select class="inp" id="selMax" style="width:90px;padding:10px">
+        <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
+      </select>
+    </div>
+    <button class="btn" id="btnStart">O'yinni boshlash</button>
+  </div>
+  <div class="waiting" id="lbWait" style="display:none">Mezbon o'yinni boshlashini kuting...</div>
+  <div class="note">Do'stlaringizga xona kodini yoki havolani yuboring.<br>6 kishilik o'yinda har kimga 5 tadan karta beriladi.</div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div class="scr" id="scr-game">
+  <div class="top">
+    <span class="rc" id="gCode"></span>
+    <span id="gRound"></span>
+    <button class="btn ghost sm" id="btnRules">Qoidalar</button>
+  </div>
+  <div class="opps" id="opps"></div>
+  <div class="felt">
+    <div class="stockZone" id="stockZone">
+      <div class="pile">
+        <div class="back b3"></div><div class="back b2"></div><div class="back"></div>
+        <div class="cnt" id="stockN">0</div>
+      </div>
+    </div>
+    <div class="mid">
+      <div id="topCard"></div>
+      <div class="chips">
+        <div class="suitChip" id="suitChip"></div>
+        <div class="penChip" id="penChip"></div>
+      </div>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="msg" id="gMsg"></div>
+  <div class="handWrap">
+    <div class="meBar"><span>Siz: <b id="meName"></b></span><span>Ochko: <b id="meScore">0</b></span></div>
+    <div class="hand" id="hand"></div>
+    <div class="acts">
+      <button class="btn" id="btnDraw">Karta olish</button>
+      <button class="btn ghost" id="btnPass">O'tkazish</button>
+      <button class="btn" id="btnPen" style="background:var(--warn);color:#fff"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="mAI"><div class="mbox">
+  <h2>Nechta o'yinchi?</h2>
+  <div class="waiting">Siz + kompyuter botlar</div>
+  <div class="rulesBox">
+    <label><input type="checkbox" id="a6"> 6 — jarima (+1)</label>
+    <label><input type="checkbox" id="akq"> K♠ — 5 ta ko'tartiradi</label>
+    <label><input type="checkbox" id="adq"> D♠ bilan tugatsa −40</label>
+  </div>
+  <div class="suitGrid" id="aiGrid"></div>
+  <button class="btn ghost" id="btnAIClose">Bekor qilish</button>
+</div></div>
+
+<div class="modal" id="mSuit"><div class="mbox">
+  <h2>Gul tanlang</h2>
+  <div class="suitGrid" id="suitGrid"></div>
+</div></div>
+
+<div class="modal" id="mRound"><div class="mbox">
+  <h2 id="mrTitle">Raund tugadi</h2>
+  <div id="mrLoser" style="text-align:center;font-weight:700"></div>
+  <div class="loserCards" id="mrCards"></div>
+  <div class="big" id="mrPts"></div>
+  <div style="text-align:center;color:var(--gold);font-weight:700" id="mrNote"></div>
+  <table class="scoreT" id="mrScore"></table>
+  <button class="btn" id="btnNext">Keyingi raund</button>
+  <div class="waiting" id="mrWait">Mezbon keyingi raundni boshlaydi...</div>
+</div></div>
+
+<div class="modal" id="mOver"><div class="mbox">
+  <div class="big">🏆</div>
+  <h2 style="text-align:center">G'olib: <span class="gold" id="moWinner"></span></h2>
+  <table class="scoreT" id="moScore"></table>
+  <button class="btn" id="btnAgain">Yana o'ynash</button>
+  <div class="waiting" id="moWait">Mezbonni kuting...</div>
+</div></div>
+
+<div class="modal" id="mLost"><div class="mbox">
+  <h2 id="mlT">Aloqa uzildi</h2>
+  <div class="waiting" id="mlX">Mezbon bilan bog'lanish yo'qoldi.</div>
+  <button class="btn" onclick="location.reload()">Bosh sahifa</button>
+</div></div>
+
+<div class="modal" id="mRules"><div class="mbox">
+  <h2>Qoidalar</h2>
+  <div class="rules">
+    <p><b>36 karta:</b> 6–10, J, D, K, T (tuz) · 4 gul. Har kimga 6 tadan (6 kishida 5 tadan).</p>
+    <p><b>Yurish:</b> guli yoki soni mos kartani tashlaysiz. Boshlang'ich ochilgan karta ta'sirsiz.</p>
+    <p><b>Dama (D):</b> istalgan karta ustiga tashlanadi, gul e'lon qilinadi. Keyingi o'yinchi shu gulda yuradi yoki boshqa dama tashlab gulni o'zgartiradi.</p>
+    <p><b>6 va 8:</b> orqasini yopish kerak — yana o'zingiz yurasiz (shu gul, boshqa 6/8 yoki dama). Yopadigan karta bo'lmasa zaxiradan 1 ta olasiz; u ham mos kelmasa navbat o'tadi. <b>Oxirgi kartangiz 6/8 bo'lsa ham orqasi yopilishi shart</b> — 6 yoki 8 bilan o'yindan chiqib bo'lmaydi, zaxiradan olasiz.</p>
+    <p><b>7 (jarima):</b> keyingi o'yinchi 2 ta oladi va navbatini o'tkazadi. Qutulish — faqat o'z 7 ingizni tashlash (jarima yig'ilib boradi: 2→4→6...). Dama to'xtata olmaydi.</p>
+    <p><b>Tuz (T):</b> keyingi o'yinchini sakratadi. 2 kishilik o'yinda navbat yana o'zingizga qaytadi — ketma-ket tuz/8/6 zanjiri mumkin. 2 kishilikda oxirgi karta tuz bo'lsa, zaxiradan olib orqasi yopiladi.</p>
+    <p><b>Mos karta bo'lmasa:</b> zaxiradan 1 ta olasiz, chiqmasa navbat o'tadi.</p>
+    <p><b>Tugatish:</b> oxirgi karta dama bo'lsa — gul tanlab chiqasiz. 6/8 bilan chiqib bo'lmaydi (orqasi yopiladi).</p>
+    <p><b>Qo'shimcha qoidalar (mezbon yoqadi):</b> 6 — jarima +1 (orqasiz, faqat 6 bilan javob); Qarg'a karol (K♠) — keyingi o'yinchi majburiy 5 ta oladi; Qarg'a dama (D♠) bilan tugatish — −40 ochko.</p>
+    <p><b>Hisob:</b> raund oxirida karta qolgan o'yinchi sanaydi: 6–10 o'z qiymati, J=2, D=3, K=4, T=11. Yig'indi <b>107</b> bo'lsa — 0 ga qaytadi, <b>108 dan oshsa</b> — o'yindan chiqadi. Oxirida qolgan — g'olib.</p>
+  </div>
+  <button class="btn ghost" id="btnRulesClose">Yopish</button>
+</div></div>
+
+<button id="chatFab">💬<span id="chatBadge"></span></button>
+<div id="chatPanel">
+  <div class="chHead">💬 Chat
+    <span class="chR">
+      <span id="vhWrap" style="display:none;gap:6px">
+        <button id="vhMic" class="vbtn sm2">🎤</button>
+        <button id="vhSpk" class="vbtn sm2">🔊</button>
+      </span>
+      <button class="x" id="chatClose">✕</button>
+    </span>
+  </div>
+  <div id="chatMsgs"></div>
+  <div class="chIn">
+    <input id="chatInp" maxlength="200" placeholder="Xabar yozing..." autocomplete="off">
+    <button id="chatSend">➤</button>
+  </div>
+</div>
+<div id="voiceBar">
+  <button id="vMic" class="vbtn">🎤</button>
+  <button id="vSpk" class="vbtn">🔊</button>
+</div>
+
+<div id="toast"></div>
+<div id="busy"><span id="busyTxt">Ulanmoqda...</span></div>
+
+<script id="app">
+"use strict";
+/* ==== TARMOQ SOZLAMASI ====
+   Mobil internetda ulanish uchun TURN server kerak.
+   openrelayproject.org (metered.ca) da bepul ro'yxatdan o'ting,
+   app yarating va quyidagi TURN_API ga o'z havolangizni qo'ying:
+   masalan: "https://SIZNIKI.metered.live/api/v1/turn/credentials?apiKey=KALIT" */
+const TURN_API="";
+const PCFG={config:{iceServers:[
+  {urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}
+]}};
+const ICE_READY=(async()=>{
+  if(!TURN_API)return;
+  try{
+    const r=await fetch(TURN_API);
+    const s=await r.json();
+    if(Array.isArray(s)&&s.length)PCFG.config.iceServers=s;
+  }catch(e){}
+})();
+
+const $=s=>document.querySelector(s);
+const SUITS=["olma","gish","qarga","chillik"];
+const SYM={olma:"♥",gish:"♦",qarga:"♠",chillik:"♣"};
+const SNAME={olma:"Olma",gish:"G'ish",qarga:"Qarg'a",chillik:"Chillik"};
+const ISRED={olma:1,gish:1,qarga:0,chillik:0};
+const RANKS=["6","7","8","9","10","J","D","K","T"];
+const PTS={"6":6,"7":7,"8":8,"9":9,"10":10,"J":2,"D":3,"K":4,"T":11};
+
+let peer=null,isHost=false,conns=[],link=null,myIdx=-1,myName="",roomCode="";
+let G=null,lastV=null,autoT=null,joinT=null,prevMine=false,lastMv=0,wasKicked=false,prevPhase=null;
+
+/* ================= Utils ================= */
+function mkDeck(){const d=[];let id=0;for(const s of SUITS)for(const r of RANKS)d.push({id:id++,r,s});return d}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function genCode(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on")}
+let toastT=null;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+function setBusy(on,txt){$("#busyTxt").textContent=txt||"";$("#busy").classList.toggle("on",!!on)}
+function getName(){const n=$("#inName").value.trim().slice(0,14);if(!n){toast("Ismingizni kiriting");return null}return n}
+
+/* ==== KARTA RASMLARI ====
+   index.html yonida "cards" papkasi: 9_of_diamonds.png, ace_of_spades.png,
+   king_of_hearts2.png kabi nomlar avtomatik ishlatiladi.
+   Qo'shimcha: back.png (karta orqasi) bo'lsa, orqa tomonlar ham rasm bo'ladi. */
+const IMG_DIR="cards";
+const IMG_SUIT={olma:"hearts",gish:"diamonds",qarga:"spades",chillik:"clubs"};
+const IMG_RANK={"6":"6","7":"7","8":"8","9":"9","10":"10","J":"jack","D":"queen","K":"king","T":"ace"};
+let IMG_MODE=false;
+function imgSrc(c){
+  const base=IMG_RANK[c.r]+"_of_"+IMG_SUIT[c.s];
+  const court=(c.r==="J"||c.r==="D"||c.r==="K");
+  return {main:IMG_DIR+"/"+base+(court?"2":"")+".png", alt:court?(IMG_DIR+"/"+base+".png"):null};
+}
+(function(){
+  const t=new Image();
+  t.onload=()=>{
+    IMG_MODE=true;
+    const st=document.createElement("style");
+    st.textContent=".card{border-radius:9px}.card.topc{border-radius:8px}.card.sm{border-radius:5px}";
+    document.head.appendChild(st);
+    if(lastV)render(lastV);
+  };
+  t.src=IMG_DIR+"/ace_of_spades.png";
+  const b=new Image();
+  b.onload=()=>{
+    const st=document.createElement("style");
+    st.textContent=".back,.backS,.mini{background:url("+IMG_DIR+"/back.png) center/100% 100% no-repeat;border:0}"
+      +".back::after,.backS::after{display:none}"
+      +".mini{box-shadow:0 2px 4px rgba(0,0,0,.4)}";
+    document.head.appendChild(st);
+  };
+  b.src=IMG_DIR+"/back.png";
+})();
+
+function courtSVG(r){
+  const g="#d9a441",f="#fdfaf1";
+  if(r==="K")return '<svg viewBox="0 0 60 84">'
+    +'<path d="M13 26 L17 10 L25 20 L30 8 L35 20 L43 10 L47 26 Z" fill="'+g+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+    +'<circle cx="30" cy="43" r="12" fill="'+f+'" stroke="currentColor" stroke-width="2"/>'
+    +'<circle cx="25.5" cy="41" r="1.7" fill="currentColor"/><circle cx="34.5" cy="41" r="1.7" fill="currentColor"/>'
+    +'<path d="M22 48 Q30 57 38 48 L38 53 Q30 61 22 53 Z" fill="currentColor"/>'
+    +'<path d="M10 82 Q30 61 50 82 Z" fill="currentColor"/>'
+    +'</svg>';
+  if(r==="D")return '<svg viewBox="0 0 60 84">'
+    +'<path d="M18 25 L22 12 L30 21 L38 12 L42 25 Z" fill="'+g+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+    +'<circle cx="30" cy="43" r="12" fill="'+f+'" stroke="currentColor" stroke-width="2"/>'
+    +'<path d="M18 42 Q15 58 22 66 L26 53 Z" fill="currentColor"/>'
+    +'<path d="M42 42 Q45 58 38 66 L34 53 Z" fill="currentColor"/>'
+    +'<circle cx="25.5" cy="41" r="1.7" fill="currentColor"/><circle cx="34.5" cy="41" r="1.7" fill="currentColor"/>'
+    +'<path d="M26 48 Q30 51 34 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+    +'<path d="M12 82 Q30 63 48 82 Z" fill="currentColor"/>'
+    +'<circle cx="30" cy="68" r="2.3" fill="'+g+'"/>'
+    +'</svg>';
+  return '<svg viewBox="0 0 60 84">'
+    +'<path d="M15 25 L44 18 L42 29 L17 31 Z" fill="'+g+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+    +'<path d="M42 20 Q50 9 55 13" fill="none" stroke="'+g+'" stroke-width="2.6" stroke-linecap="round"/>'
+    +'<circle cx="30" cy="45" r="12" fill="'+f+'" stroke="currentColor" stroke-width="2"/>'
+    +'<circle cx="25.5" cy="43" r="1.7" fill="currentColor"/><circle cx="34.5" cy="43" r="1.7" fill="currentColor"/>'
+    +'<path d="M26 50 Q30 53 34 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+    +'<path d="M14 82 L30 65 L46 82 Z" fill="currentColor"/>'
+    +'</svg>';
+}
+function cardEl(c,cls){
+  const d=document.createElement("div");
+  d.className="card "+(ISRED[c.s]?"red":"blk")+(cls?" "+cls:"");
+  const mid=(c.r==="J"||c.r==="D"||c.r==="K")?courtSVG(c.r):SYM[c.s];
+  d.innerHTML='<span class="c1">'+c.r+'<i>'+SYM[c.s]+'</i></span><span class="midS">'+mid+'</span><span class="c2">'+c.r+'<i>'+SYM[c.s]+'</i></span>';
+  if(IMG_MODE){
+    const u=imgSrc(c);
+    const im=document.createElement("img");
+    im.className="cimg";
+    im.draggable=false;
+    im.onerror=()=>{if(u.alt){im.src=u.alt;u.alt=null}else im.remove()};
+    im.src=u.main;
+    d.appendChild(im);
+  }
+  return d;
+}
+
+/* ================= Sounds (WebAudio) ================= */
+let AC=null;
+function ensureAudio(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(AC&&AC.state==="suspended")AC.resume();
+}
+document.addEventListener("pointerdown",ensureAudio);
+function tone(fr,dur,gain,type){
+  if(!AC)return;
+  const o=AC.createOscillator();o.type=type||"sine";o.frequency.value=fr;
+  const g=AC.createGain();
+  g.gain.setValueAtTime(gain,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
+  o.connect(g);g.connect(AC.destination);
+  o.start();o.stop(AC.currentTime+dur);
+}
+function noiseS(dur,f1,f2,gain){
+  if(!AC)return;
+  const n=Math.floor(AC.sampleRate*dur);
+  const buf=AC.createBuffer(1,n,AC.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource();src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type="bandpass";
+  f.frequency.setValueAtTime(f1,AC.currentTime);
+  f.frequency.exponentialRampToValueAtTime(f2,AC.currentTime+dur);
+  const g=AC.createGain();
+  g.gain.setValueAtTime(gain,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
+  src.connect(f);f.connect(g);g.connect(AC.destination);
+  src.start();
+}
+function sndDeal(){noiseS(0.06,1900,800,0.45)}
+function sndPlay(){noiseS(0.05,900,300,0.55);tone(170,0.07,0.22,"sine")}
+function sndTurn(){tone(660,0.09,0.16);setTimeout(()=>tone(880,0.13,0.16),90)}
+
+/* ================= Animations ================= */
+function playerEl(i,v){
+  if(i===v.me)return $("#hand");
+  return document.querySelector('.opp[data-j="'+i+'"]')||document.querySelector(".felt");
+}
+function flyCard(srcEl,dstEl,html){
+  if(!srcEl||!dstEl||document.hidden)return;
+  const a=srcEl.getBoundingClientRect(),b=dstEl.getBoundingClientRect();
+  if(!a.width||!b.width)return;
+  const f=document.createElement("div");
+  f.className="flyC";f.innerHTML=html;
+  f.style.left=a.left+"px";f.style.top=a.top+"px";
+  f.style.width=Math.min(a.width,90)+"px";f.style.height=Math.min(a.height,130)+"px";
+  document.body.appendChild(f);
+  requestAnimationFrame(()=>{
+    const dx=(b.left+b.width/2)-(a.left+Math.min(a.width,90)/2);
+    const dy=(b.top+b.height/2)-(a.top+Math.min(a.height,130)/2);
+    f.style.transform="translate("+dx+"px,"+dy+"px)";
+    f.style.opacity="0.96";
+  });
+  setTimeout(()=>f.remove(),330);
+}
+function runMove(v){
+  const mv=v.mv;
+  if(!mv||v.phase==="lobby")return;
+  if(lastMv===0){lastMv=mv.n;return}
+  if(mv.n===lastMv)return;
+  lastMv=mv.n;
+  requestAnimationFrame(()=>{
+    const pe=playerEl(mv.p,v);
+    if(mv.t==="play"&&mv.c){
+      const el=cardEl(mv.c,"fill");
+      flyCard(pe,$("#topCard"),el.outerHTML);
+      sndPlay();
+    }else if(mv.t==="draw"){
+      flyCard($("#stockZone"),pe,'<div class="backS"></div>');
+      sndDeal();
+    }else if(mv.t==="pen"){
+      const k=Math.min(mv.k||2,6);
+      for(let i=0;i<k;i++)setTimeout(()=>{flyCard($("#stockZone"),pe,'<div class="backS"></div>');sndDeal()},i*90);
+    }
+  });
+}
+function dealAnim(v){
+  const act=v.players.map((p,i)=>({p,i})).filter(o=>!o.p.elim&&!o.p.out);
+  const per=Math.max.apply(null,v.players.map(p=>p.n));
+  if(!act.length||per<1||per>8)return;
+  document.body.classList.add("dealing");
+  let t=120;const step=42;
+  for(let r=0;r<per;r++)for(const o of act){
+    setTimeout(()=>{flyCard($("#stockZone"),playerEl(o.i,v),'<div class="backS"></div>');sndDeal()},t);
+    t+=step;
+  }
+  setTimeout(()=>{document.body.classList.remove("dealing");sndPlay()},t+300);
+}
+
+/* ================= Game engine (host) ================= */
+function canPlayG(c){if(G.pending>0)return c.r===(G.penRank||"7");return c.r==="D"||c.r===G.rank||c.s===G.suit}
+function canPlayV(c,v){if(v.pending>0)return c.r===(v.penRank||"7");return c.r==="D"||c.r===v.rank||c.s===v.suit}
+function anyPlayable(p){return p.hand.some(canPlayG)}
+function nextIdx(from,ok){let i=from;for(let k=0;k<G.players.length;k++){i=(i+1)%G.players.length;if(ok(G.players[i]))return i}return Math.max(0,from)}
+function nextActive(from){return nextIdx(from,p=>!p.out&&!p.elim)}
+function advance(n){for(let k=0;k<n;k++)G.turn=nextActive(G.turn)}
+function refill(){if(G.stock.length===0&&G.discard.length>1){const top=G.discard.pop();G.stock=shuf(G.discard);G.discard=[top]}}
+function draw1(p){refill();if(!G.stock.length)return null;const c=G.stock.pop();p.hand.push(c);return c}
+function drawN(p,n){let g=0;for(let i=0;i<n;i++){if(draw1(p))g++}return g}
+function err(pi,msg){if(pi===0&&isHost)toast(msg);else{const c=conns[pi];if(c&&c.open)c.send({t:"err",msg})}}
+function setMv(t,p,extra){G.mvN=(G.mvN||0)+1;G.mv=Object.assign({n:G.mvN,t,p},extra||{})}
+
+function startRound(){
+  G.roundNo++;G.last=null;G.winner=null;
+  const act=G.players.filter(p=>!p.elim);
+  const per=act.length>=6?5:6;
+  const deck=shuf(mkDeck());
+  G.players.forEach(p=>{p.hand=[];p.out=!!p.elim});
+  for(let k=0;k<per;k++)act.forEach(p=>p.hand.push(deck.pop()));
+  const first=deck.pop();
+  G.discard=[first];G.stock=deck;
+  G.rank=first.r;
+  G.suit=first.r==="D"?SUITS[Math.floor(Math.random()*4)]:first.s;
+  G.pending=0;G.penRank=null;G.hasDrawn=false;G.forced=false;G.await=null;G.lastDrawn=null;
+  const nE=i=>nextIdx(i,p=>!p.elim);
+  let D=G.lastLoser;
+  if(D==null||!G.players[D]){
+    const ix=[];G.players.forEach((p,i)=>{if(!p.elim)ix.push(i)});
+    D=ix[Math.floor(Math.random()*ix.length)];
+  }
+  G.dealer=D;
+  G.phase="playing";
+  if(first.r==="D"){
+    G.turn=nE(D);
+    G.msg="Dama ochildi — gul: "+SNAME[G.suit];
+  }else if(first.r==="7"){
+    const t=nE(D);
+    drawN(G.players[t],2);
+    G.turn=nE(t);
+    G.msg="Boshida 7 ochildi — "+G.players[t].name+" 2 ta oldi";
+  }else if(first.r==="6"&&G.rules.six){
+    const t=nE(D);
+    drawN(G.players[t],1);
+    G.turn=nE(t);
+    G.msg="Boshida 6 ochildi — "+G.players[t].name+" 1 ta oldi";
+  }else if(first.r==="6"||first.r==="8"){
+    G.turn=G.players[D].elim?nE(D):D;
+    G.msg="Boshida "+first.r+SYM[first.s]+" — "+G.players[G.turn].name+" yuradi";
+  }else if(first.r==="T"){
+    const sk=nE(D);
+    G.turn=nE(sk);
+    G.msg="Boshida tuz — "+G.players[sk].name+" sakratildi";
+  }else{
+    G.turn=nE(D);
+    G.msg="Boshlang'ich karta: "+first.r+SYM[first.s];
+  }
+  push();
+}
+
+function markOut(pi){G.players[pi].out=true;G.msg=G.players[pi].name+" chiqdi ✅"}
+
+function checkRound(){
+  if(!G||G.phase!=="playing")return;
+  const rem=G.players.filter(q=>!q.out&&!q.elim);
+  if(rem.length!==1)return;
+  const L=rem[0];
+  G.lastLoser=G.players.indexOf(L);
+  if(G.pending>0){drawN(L,G.pending);G.pending=0;G.penRank=null}
+  const pts=L.hand.reduce((s,c)=>s+PTS[c.r],0);
+  L.score+=pts;let note="";
+  if(L.score===107){note=L.name+" — 107! Ochko 0 ga qaytdi";L.score=0}
+  else if(L.score>108){note=L.name+" 108 dan oshdi — o'yindan chetlashdi";L.elim=true}
+  G.last={loser:G.players.indexOf(L),pts,note,cards:L.hand.slice()};
+  const alive=G.players.filter(p=>!p.elim);
+  if(alive.length<=1){G.phase="gameOver";G.winner=G.players.indexOf(alive[0]||L)}
+  else G.phase="roundOver";
+}
+
+function actPlay(pi,id){
+  if(!G||G.phase!=="playing"||G.await)return;
+  if(pi!==G.turn)return err(pi,"Navbat sizda emas");
+  const p=G.players[pi];const ci=p.hand.findIndex(c=>c.id===id);
+  if(ci<0)return;
+  const c=p.hand[ci];
+  if(!canPlayG(c))return err(pi,"Bu karta mos emas");
+  p.hand.splice(ci,1);G.discard.push(c);
+  G.rank=c.r;G.suit=c.s;G.hasDrawn=false;G.forced=false;G.lastDrawn=null;
+  setMv("play",pi,{c});
+  const empty=p.hand.length===0;
+  G.msg=p.name+": "+c.r+SYM[c.s];
+  if(c.r==="7"){
+    G.pending+=2;G.penRank="7";advance(1);
+    if(empty)markOut(pi);
+  }else if(G.rules.six&&c.r==="6"){
+    G.pending+=1;G.penRank="6";advance(1);
+    if(empty)markOut(pi);
+  }else if(G.rules.kq&&c.r==="K"&&c.s==="qarga"){
+    advance(1);
+    const t=G.turn;
+    drawN(G.players[t],5);
+    G.msg=p.name+": K"+SYM.qarga+" — "+G.players[t].name+" 5 ta oldi!";
+    advance(1);
+    if(empty)markOut(pi);
+  }else if(c.r==="T"){
+    const act2=G.players.filter(q=>!q.out&&!q.elim).length===2;
+    advance(2);
+    if(empty){
+      if(act2&&G.turn===pi){G.forced=true;G.msg+=" — tuz orqasini yopishi kerak"}
+      else markOut(pi);
+    }
+  }else if(c.r==="6"||c.r==="8"){
+    if(empty){G.forced=true;G.msg+=" — orqasini yopish uchun karta oladi"}
+    else G.msg+=" — orqasini yopadi";
+  }else if(c.r==="D"){
+    G.await={player:pi,exit:empty,dq:c.s==="qarga"};G.msg+=" — gul tanlamoqda";
+  }else{
+    advance(1);
+    if(empty)markOut(pi);
+  }
+  checkRound();push();
+}
+
+function actDraw(pi){
+  if(!G||G.phase!=="playing"||G.await)return;
+  if(pi!==G.turn)return err(pi,"Navbat sizda emas");
+  if(G.pending>0)return err(pi,"Avval jarimani hal qiling");
+  if(G.hasDrawn)return err(pi,"Allaqachon karta oldingiz");
+  const p=G.players[pi];
+  const c=draw1(p);
+  if(!c){G.msg="Zaxira bo'sh — "+p.name+" navbatini o'tkazdi";G.forced=false;advance(1);push();return}
+  setMv("draw",pi);
+  if(!anyPlayable(p)){
+    G.msg=p.name+" karta oldi — mos chiqmadi";
+    G.hasDrawn=false;G.lastDrawn=null;G.forced=false;advance(1);
+  }else{
+    G.hasDrawn=true;G.lastDrawn=c.id;
+    G.msg=p.name+" karta oldi";
+  }
+  push();
+}
+
+function actPass(pi){
+  if(!G||G.phase!=="playing"||G.await)return;
+  if(pi!==G.turn)return;
+  if(!G.hasDrawn)return err(pi,"Avval karta oling");
+  if(G.forced)return err(pi,"Orqasini yopish shart");
+  G.hasDrawn=false;G.lastDrawn=null;
+  G.msg=G.players[pi].name+" navbatini o'tkazdi";
+  advance(1);push();
+}
+
+function actPen(pi){
+  if(!G||G.phase!=="playing"||G.await)return;
+  if(pi!==G.turn||G.pending<=0)return;
+  const p=G.players[pi];
+  const k=G.pending;
+  drawN(p,k);
+  setMv("pen",pi,{k});
+  G.msg=p.name+" "+k+" ta karta oldi";
+  G.pending=0;G.penRank=null;G.hasDrawn=false;advance(1);push();
+}
+
+function actSuit(pi,s){
+  if(!G||!G.await||G.await.player!==pi||!SUITS.includes(s))return;
+  G.suit=s;const ex=G.await.exit,dq=G.await.dq;G.await=null;
+  G.msg=G.players[pi].name+" gul tanladi: "+SYM[s]+" "+SNAME[s];
+  if(ex){
+    markOut(pi);
+    if(G.rules.dq&&dq){
+      G.players[pi].score-=40;
+      G.msg=G.players[pi].name+" D"+SYM.qarga+" bilan tugatdi: −40 ochko!";
+    }
+  }
+  advance(1);
+  checkRound();push();
+}
+
+function resetToLobby(){
+  G.players.forEach(p=>{p.score=0;p.elim=false;p.out=false;p.hand=[]});
+  G.roundNo=0;G.starter=-1;G.lastLoser=null;G.phase="lobby";G.last=null;G.winner=null;
+  push();
+}
+
+function hostKick(i){
+  if(!isHost||!G||i<=0||i>=G.players.length)return;
+  const c=conns[i];
+  if(c){try{c.send({t:"kicked"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},200)}
+  if(G.phase==="lobby"){G.players.splice(i,1);conns.splice(i,1)}
+  else{G.players[i].conn=false;conns[i]=null}
+  toast(i+"-o'yinchi chiqarildi");
+  push();
+}
+
+/* ================= Views / sync ================= */
+function view(i){
+  return {
+    phase:G.phase,round:G.roundNo,me:i,turn:G.turn,suit:G.suit,rank:G.rank,
+    pending:G.pending,top:G.discard[G.discard.length-1],stock:G.stock.length,
+    hasDrawn:G.hasDrawn&&G.turn===i,forced:G.forced&&G.turn===i,
+    await:G.await?{p:G.await.player,exit:G.await.exit}:null,
+    lastDrawn:G.turn===i?G.lastDrawn:null,
+    msg:G.msg,max:G.max,code:roomCode,mv:G.mv||null,rules:G.rules,penRank:G.penRank,
+    players:G.players.map((p,j)=>({name:p.name,score:p.score,elim:p.elim,out:p.out,conn:p.conn,bot:!!p.bot,n:p.hand.length,hand:j===i?p.hand:null})),
+    last:G.last,winner:G.winner
+  };
+}
+function push(){
+  if(!isHost||!G)return;
+  render(view(0));
+  for(let i=1;i<G.players.length;i++){
+    const c=conns[i];
+    if(c&&c.open){try{c.send({t:"state",v:view(i)})}catch(e){}}
+  }
+  autoTick();
+}
+function botSuit(p){
+  const cnt={};p.hand.forEach(c=>cnt[c.s]=(cnt[c.s]||0)+1);
+  let best=null,bn=-1;
+  SUITS.forEach(s=>{if((cnt[s]||0)>bn){bn=cnt[s]||0;best=s}});
+  return best||SUITS[Math.floor(Math.random()*4)];
+}
+function botChoose(p){
+  const pl=p.hand.filter(canPlayG);
+  if(!pl.length)return null;
+  const coverable=c=>p.hand.some(o=>o.id!==c.id&&(o.r==="D"||o.r==="6"||o.r==="8"||o.s===c.s));
+  const score=c=>{
+    if(G.rules.kq&&c.r==="K"&&c.s==="qarga")return 120;
+    if(c.r==="7")return 100;
+    if(G.rules.six&&c.r==="6")return 95;
+    if(c.r==="T")return 90;
+    if(c.r==="6"||c.r==="8")return coverable(c)?85:5;
+    if(c.r==="D")return 10;
+    return 50+PTS[c.r];
+  };
+  pl.sort((a,b)=>score(b)-score(a));
+  return pl[0];
+}
+function autoTick(){
+  clearTimeout(autoT);
+  if(!isHost||!G||G.phase!=="playing")return;
+  const need=G.await?G.await.player:G.turn;
+  const p=G.players[need];
+  const bot=!!p.bot;
+  if(!bot&&(need===0||p.conn))return;
+  const delay=bot?(750+Math.random()*750):2500;
+  autoT=setTimeout(()=>{
+    if(!G||G.phase!=="playing")return;
+    const cur=G.await?G.await.player:G.turn;
+    if(cur!==need)return;
+    const q=G.players[cur];
+    if(!q.bot&&(cur===0||q.conn))return;
+    if(G.await){
+      actSuit(cur,q.bot?botSuit(q):SUITS[Math.floor(Math.random()*4)]);
+      return;
+    }
+    if(G.pending>0){
+      if(q.bot){const s7=q.hand.find(c=>c.r===(G.penRank||"7"));if(s7){actPlay(cur,s7.id);return}}
+      actPen(cur);return;
+    }
+    if(q.bot){
+      const c=botChoose(q);
+      if(c){actPlay(cur,c.id);return}
+      if(!G.hasDrawn){actDraw(cur);return}
+      actPass(cur);return;
+    }
+    G.msg=q.name+" (oflayn) — o'tkazildi";
+    G.hasDrawn=false;G.forced=false;G.lastDrawn=null;
+    advance(1);push();
+  },delay);
+}
+function startAiGame(n){
+  const nm=getName();if(!nm)return;myName=nm;
+  isHost=true;myIdx=0;roomCode="AI";
+  const BOTN=["Alibek","Diyor","Malika","Jasur","Sevara"];
+  G={phase:"lobby",max:n,roundNo:0,starter:-1,lastLoser:null,turn:0,
+     rules:{six:$("#a6").checked,kq:$("#akq").checked,dq:$("#adq").checked},penRank:null,
+     players:[{name:myName,hand:[],score:0,elim:false,out:false,conn:true}],
+     stock:[],discard:[],suit:"olma",rank:"9",pending:0,
+     hasDrawn:false,forced:false,await:null,lastDrawn:null,msg:"",last:null,winner:null,mvN:0,mv:null};
+  conns=[null];
+  for(let i=1;i<n;i++){
+    G.players.push({name:BOTN[(i-1)%BOTN.length],hand:[],score:0,elim:false,out:false,conn:true,bot:true});
+    conns.push(null);
+  }
+  startRound();
+}
+
+function handle(pi,m){
+  if(!m)return;
+  switch(m.t){
+    case "play":actPlay(pi,m.id);break;
+    case "draw":actDraw(pi);break;
+    case "pass":actPass(pi);break;
+    case "pen":actPen(pi);break;
+    case "suit":actSuit(pi,m.s);break;
+    case "start":if(pi===0)startGame();break;
+    case "next":if(pi===0&&G.phase==="roundOver")startRound();break;
+    case "again":if(pi===0&&G.phase==="gameOver")resetToLobby();break;
+    case "kick":if(pi===0)hostKick(m.i);break;
+    case "chat":hostChat(pi,m.x);break;
+  }
+}
+function send(m){
+  if(isHost){handle(myIdx,m)}
+  else if(link&&link.open){try{link.send(m)}catch(e){}}
+}
+function startGame(){
+  if(G.phase!=="lobby")return;
+  if(G.players.length<2){toast("Kamida 2 o'yinchi kerak");return}
+  startRound();
+}
+
+/* ================= Networking ================= */
+async function createRoom(){
+  const n=getName();if(!n)return;myName=n;
+  roomCode=genCode();
+  setBusy(true,"Xona yaratilmoqda...");
+  await ICE_READY;
+  peer=new Peer("uz108-"+roomCode,PCFG);
+  peer.on("open",()=>{
+    setBusy(false);isHost=true;myIdx=0;
+    G={phase:"lobby",max:4,roundNo:0,starter:-1,lastLoser:null,turn:0,
+       rules:{six:false,kq:false,dq:false},penRank:null,
+       players:[{name:myName,hand:[],score:0,elim:false,out:false,conn:true}],
+       stock:[],discard:[],suit:"olma",rank:"9",pending:0,
+       hasDrawn:false,forced:false,await:null,lastDrawn:null,msg:"",last:null,winner:null,mvN:0,mv:null};
+    conns=[null];
+    push();
+  });
+  peer.on("error",e=>{
+    if(e.type==="unavailable-id"){try{peer.destroy()}catch(x){}createRoom()}
+    else{setBusy(false);toast("Tarmoq xatosi: "+e.type)}
+  });
+  peer.on("connection",c=>{
+    c.on("data",d=>{
+      if(d&&d.t==="join"){hostJoin(c,d)}
+      else{const pi=conns.indexOf(c);if(pi>0)handle(pi,d)}
+    });
+    c.on("close",()=>hostDrop(c));
+    c.on("error",()=>hostDrop(c));
+  });
+  peer.on("call",call=>{
+    if(!voiceEligible){try{call.close()}catch(e){}return}
+    try{mediaConn&&mediaConn.close()}catch(e){}
+    call.answer(localStream||undefined);
+    wireCall(call);
+  });
+  peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
+  window.addEventListener("beforeunload",ev=>{
+    if(isHost&&G&&G.phase==="playing"){ev.preventDefault();ev.returnValue=""}
+  });
+}
+function hostJoin(c,d){
+  if(!G||G.phase!=="lobby"){c.send({t:"reject",msg:"O'yin allaqachon boshlangan"});return}
+  if(G.players.length>=G.max){c.send({t:"reject",msg:"Xona to'la"});return}
+  const nm=String(d.name||"").trim().slice(0,14)||"O'yinchi";
+  G.players.push({name:nm,hand:[],score:0,elim:false,out:false,conn:true});
+  conns.push(c);
+  c.send({t:"welcome",idx:G.players.length-1});
+  push();
+}
+function hostDrop(c){
+  const pi=conns.indexOf(c);
+  if(pi<1||!G)return;
+  if(G.phase==="lobby"){G.players.splice(pi,1);conns.splice(pi,1)}
+  else{G.players[pi].conn=false}
+  push();
+}
+let joinTries=0;
+async function joinRoom(code){
+  const n=getName();if(!n)return;myName=n;
+  code=(code||"").toUpperCase().trim();
+  if(!/^[A-Z0-9]{4}$/.test(code)){toast("Kod 4 belgidan iborat bo'ladi");return}
+  roomCode=code;
+  joinTries=0;
+  setBusy(true,"Xonaga ulanmoqda...");
+  await ICE_READY;
+  attemptJoin(code);
+}
+function attemptJoin(code){
+  try{peer&&peer.destroy()}catch(e){}
+  const retry=()=>{
+    clearTimeout(joinT);
+    if(joinTries<2){
+      joinTries++;
+      setBusy(true,"Qayta urinilmoqda... ("+joinTries+")");
+      attemptJoin(code);
+    }else{
+      setBusy(false);
+      toast("Xona javob bermadi — internetni tekshiring");
+      teardown();
+    }
+  };
+  peer=new Peer(PCFG);
+  peer.on("open",()=>{
+    link=peer.connect("uz108-"+code,{reliable:true});
+    link.on("open",()=>{link.send({t:"join",name:myName})});
+    link.on("data",d=>{
+      if(!d)return;
+      if(d.t==="welcome"){myIdx=d.idx;setBusy(false);clearTimeout(joinT)}
+      else if(d.t==="state"){setBusy(false);clearTimeout(joinT);render(d.v)}
+      else if(d.t==="reject"){setBusy(false);clearTimeout(joinT);toast(d.msg);teardown()}
+      else if(d.t==="kicked"){wasKicked=true;$("#mlT").textContent="Xonadan chiqarildingiz";$("#mlX").textContent="Mezbon sizni o'yindan chiqardi.";$("#mLost").classList.add("on")}
+      else if(d.t==="cmsg"){addChatMsg(d)}
+      else if(d.t==="err"){toast(d.msg)}
+    });
+    link.on("close",()=>{if(!wasKicked&&lastV&&lastV.phase!=="gameOver")$("#mLost").classList.add("on")});
+  });
+  peer.on("call",call=>{
+    if(!voiceEligible){try{call.close()}catch(e){}return}
+    try{mediaConn&&mediaConn.close()}catch(e){}
+    call.answer(localStream||undefined);
+    wireCall(call);
+  });
+  peer.on("error",e=>{
+    if(e.type==="peer-unavailable"){
+      clearTimeout(joinT);setBusy(false);
+      toast("Xona topilmadi: "+code);teardown();
+      return;
+    }
+    retry();
+  });
+  clearTimeout(joinT);
+  joinT=setTimeout(retry,10000);
+}
+function teardown(){
+  stopVoice();
+  try{peer&&peer.destroy()}catch(e){}
+  peer=null;link=null;isHost=false;myIdx=-1;G=null;lastV=null;lastMv=0;
+  chatShowFab(false);
+  $("#chatMsgs").innerHTML="";
+  unread=0;$("#chatBadge").style.display="none";
+  show("scr-home");
+}
+
+/* ================= Rendering ================= */
+function render(v){
+  lastV=v;
+  const pp=prevPhase;prevPhase=v.phase;
+  chatShowFab(myIdx>=0);
+  voiceEligible=v.players.length===2&&!v.players.some(p=>p.bot);
+  updateVoiceUI();
+  if(v.phase==="lobby"){show("scr-lobby");renderLobby(v);hideModals();return}
+  show("scr-game");
+  renderGame(v);
+  if(v.phase==="playing"&&(pp==="lobby"||pp==="roundOver"))dealAnim(v);
+  runMove(v);
+  const needSuit=v.phase==="playing"&&v.await&&v.await.p===v.me;
+  $("#mSuit").classList.toggle("on",needSuit);
+  $("#mRound").classList.toggle("on",v.phase==="roundOver");
+  if(v.phase==="roundOver")renderRound(v);
+  $("#mOver").classList.toggle("on",v.phase==="gameOver");
+  if(v.phase==="gameOver")renderOver(v);
+}
+function hideModals(){["mSuit","mRound","mOver"].forEach(id=>$("#"+id).classList.remove("on"))}
+
+function renderLobby(v){
+  $("#lbCode").textContent=v.code;
+  const box=$("#lbPlayers");box.innerHTML="";
+  v.players.forEach((p,i)=>{
+    const d=document.createElement("div");d.className="pl";
+    const dot=document.createElement("span");dot.className="dot"+(p.conn?"":" off");
+    const nm=document.createElement("span");nm.textContent=p.name;nm.style.flex="1";
+    d.appendChild(dot);d.appendChild(nm);
+    if(i===0){const c=document.createElement("span");c.className="crown";c.textContent="👑";d.appendChild(c)}
+    if(i===v.me){const t=document.createElement("span");t.className="tagme";t.textContent="siz";d.appendChild(t)}
+    if(v.me===0&&i>0){
+      const k=document.createElement("button");k.className="kickB";k.textContent="✕";
+      k.addEventListener("click",()=>{if(confirm(p.name+" ni chiqarasizmi?"))send({t:"kick",i})});
+      d.appendChild(k);
+    }
+    box.appendChild(d);
+  });
+  for(let i=v.players.length;i<v.max;i++){
+    const d=document.createElement("div");d.className="pl";
+    d.style.color="var(--dim)";d.textContent="Kutilmoqda...";
+    box.appendChild(d);
+  }
+  const host=v.me===0;
+  $("#hostCtl").style.display=host?"flex":"none";
+  $("#lbWait").style.display=host?"none":"block";
+  if(host){
+    $("#selMax").value=String(v.max);
+    $("#btnStart").disabled=v.players.length<2;
+    $("#r6").checked=!!(v.rules&&v.rules.six);
+    $("#rkq").checked=!!(v.rules&&v.rules.kq);
+    $("#rdq").checked=!!(v.rules&&v.rules.dq);
+  }
+  const rl=[];
+  if(v.rules&&v.rules.six)rl.push("6 — jarima (+1)");
+  if(v.rules&&v.rules.kq)rl.push("K"+SYM.qarga+" — 5 ta");
+  if(v.rules&&v.rules.dq)rl.push("D"+SYM.qarga+" — −40");
+  $("#lbRules").style.display=host?"none":"block";
+  if(!host)$("#lbRules").textContent="Qo'shimcha qoidalar: "+(rl.length?rl.join(" · "):"yo'q");
+}
+
+function statusText(v){
+  const me=v.me,names=v.players.map(p=>p.name);
+  if(v.players[me].elim)return["Siz o'yindan chetlashgansiz — kuzatyapsiz",false];
+  if(v.players[me].out&&v.phase==="playing")return["Siz chiqdingiz ✅ — kuzatyapsiz",false];
+  if(v.await){
+    return v.await.p===me?["Gul tanlang",true]:[names[v.await.p]+" gul tanlamoqda...",false];
+  }
+  if(v.turn===me){
+    if(v.pending>0)return["Jarima! "+(v.penRank||"7")+" tashlang yoki "+v.pending+" ta oling",true];
+    if(v.forced&&v.players[me].n===0)return["Orqasini yopish: karta oling",true];
+    if(v.forced)return["Orqasini yoping — olingan kartani tashlang",true];
+    if(v.hasDrawn)return["Olingan kartani tashlang yoki o'tkazing",true];
+    return["Sizning navbatingiz",true];
+  }
+  return[names[v.turn]+" yurmoqda...",false];
+}
+
+function renderGame(v){
+  $("#gCode").textContent=v.code;
+  $("#gRound").textContent=v.round+"-raund";
+  const me=v.me;
+
+  // opponents: straight row, card backs
+  const ops=$("#opps");ops.innerHTML="";
+  const n=v.players.length;
+  for(let k=1;k<n;k++){
+    const j=(me+k)%n;const p=v.players[j];
+    const d=document.createElement("div");
+    d.className="opp"+(v.turn===j&&v.phase==="playing"&&!p.out&&!p.elim?" turn":"");
+    d.dataset.j=j;
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=p.name;
+    d.appendChild(nm);
+    const fan=document.createElement("div");fan.className="fan";
+    if(p.n===0){const z=document.createElement("span");z.className="zero";z.textContent=p.out?"chiqdi":"—";fan.appendChild(z)}
+    else{
+      const vis=Math.min(p.n,12);
+      for(let q=0;q<vis;q++){const m=document.createElement("span");m.className="mini";fan.appendChild(m)}
+      if(p.n>12){const x=document.createElement("span");x.className="fanN";x.textContent="×"+p.n;fan.appendChild(x)}
+    }
+    d.appendChild(fan);
+    const st=document.createElement("div");st.className="st";st.textContent="★ "+p.score;
+    d.appendChild(st);
+    let b="";
+    if(p.elim)b="🚫";else if(p.out)b="✅";else if(!p.conn)b="📵";
+    if(b){const s=document.createElement("span");s.className="bdg";s.textContent=b;d.appendChild(s)}
+    if(me===0&&!p.elim){
+      const kx=document.createElement("button");kx.className="kickX";kx.textContent="✕";
+      kx.addEventListener("click",ev=>{ev.stopPropagation();if(confirm(p.name+" ni chiqarasizmi?"))send({t:"kick",i:j})});
+      d.appendChild(kx);
+    }
+    ops.appendChild(d);
+  }
+
+  // table
+  $("#stockN").textContent=v.stock;
+  const tc=$("#topCard");tc.innerHTML="";
+  if(v.top)tc.appendChild(cardEl(v.top,"topc"));
+  const sc=$("#suitChip");
+  sc.textContent=SYM[v.suit]+" "+SNAME[v.suit];
+  sc.className="suitChip"+(ISRED[v.suit]?" red":"");
+  const pc=$("#penChip");
+  pc.style.display=v.pending>0?"block":"none";
+  pc.textContent="+"+v.pending+" olish";
+
+  // status
+  const r=statusText(v),st=r[0],mine=r[1];
+  const stEl=$("#status");stEl.textContent=st;stEl.className="status"+(mine?" mine":"");
+  $("#gMsg").textContent=v.msg||"";
+  if(mine&&!prevMine){if(navigator.vibrate)navigator.vibrate(60);sndTurn()}
+  prevMine=mine;
+
+  // me
+  $("#meName").textContent=v.players[me].name;
+  $("#meScore").textContent=v.players[me].score;
+
+  // hand
+  const myTurn=v.phase==="playing"&&v.turn===me&&!v.await&&!v.players[me].out&&!v.players[me].elim;
+  const hand=$("#hand");hand.innerHTML="";
+  (v.players[me].hand||[]).forEach(c=>{
+    const playable=myTurn&&canPlayV(c,v);
+    const el=cardEl(c,(playable?"ok":"")+(c.id===v.lastDrawn?" drawn":""));
+    el.addEventListener("click",()=>{
+      if(!myTurn){toast("Hozir navbatingiz emas");return}
+      if(!canPlayV(c,v)){toast("Bu karta mos emas");return}
+      send({t:"play",id:c.id});
+    });
+    hand.appendChild(el);
+  });
+  layoutHand();
+
+  // buttons
+  const showDraw=myTurn&&v.pending===0&&!v.hasDrawn;
+  const showPass=myTurn&&v.pending===0&&v.hasDrawn&&!v.forced;
+  const showPen=myTurn&&v.pending>0;
+  $("#btnDraw").style.display=showDraw?"block":"none";
+  $("#btnPass").style.display=showPass?"block":"none";
+  $("#btnPen").style.display=showPen?"block":"none";
+  if(showPen)$("#btnPen").textContent=v.pending+" ta olish";
+  $("#stockZone").classList.toggle("canDraw",showDraw);
+}
+
+function layoutHand(){
+  const hand=document.getElementById("hand");
+  if(!hand)return;
+  const cards=Array.prototype.filter.call(hand.children,e=>e.classList&&e.classList.contains("card"));
+  const n=cards.length;
+  hand.style.paddingLeft="";
+  if(!n)return;
+  const cw=cards[0].offsetWidth||100;
+  const avail=hand.clientWidth-16;
+  let sp=10;
+  if(cw*n+sp*(n-1)>avail){
+    sp=(avail-cw*n)/(n-1);
+    if(sp<-(cw-30))sp=-(cw-30);
+  }
+  cards.forEach((c,i)=>{c.style.marginLeft=i===0?"0":sp+"px"});
+  const total=cw+(n-1)*(cw+sp);
+  const pad=Math.max(8,(hand.clientWidth-total)/2);
+  hand.style.paddingLeft=pad+"px";
+}
+window.addEventListener("resize",layoutHand);
+
+function scoreTable(el,v){
+  el.innerHTML="";
+  const sorted=v.players.map((p,i)=>({p,i})).sort((a,b)=>a.p.score-b.p.score);
+  sorted.forEach(o=>{
+    const tr=document.createElement("tr");
+    const td1=document.createElement("td");
+    td1.textContent=o.p.name+(o.i===v.me?" (siz)":"")+(o.p.elim?" 🚫":"");
+    const td2=document.createElement("td");td2.className="r";td2.textContent=o.p.score;
+    tr.appendChild(td1);tr.appendChild(td2);
+    el.appendChild(tr);
+  });
+}
+
+function renderRound(v){
+  const L=v.last;if(!L)return;
+  $("#mrTitle").textContent=v.round+"-raund tugadi";
+  $("#mrLoser").textContent=v.players[L.loser].name+" yutqazdi";
+  const mc=$("#mrCards");mc.innerHTML="";
+  L.cards.forEach(c=>mc.appendChild(cardEl(c,"sm")));
+  $("#mrPts").textContent="+"+L.pts+" ochko";
+  $("#mrNote").textContent=L.note||"";
+  scoreTable($("#mrScore"),v);
+  const host=v.me===0;
+  $("#btnNext").style.display=host?"block":"none";
+  $("#mrWait").style.display=host?"none":"block";
+}
+
+function renderOver(v){
+  $("#moWinner").textContent=v.winner!=null?v.players[v.winner].name:"—";
+  scoreTable($("#moScore"),v);
+  const host=v.me===0;
+  $("#btnAgain").style.display=host?"block":"none";
+  $("#moWait").style.display=host?"none":"block";
+}
+
+/* ================= Chat ================= */
+let unread=0;
+function chatShowFab(on){
+  $("#chatFab").style.display=on?"flex":"none";
+  if(!on){$("#chatPanel").classList.remove("on");$("#voiceBar").classList.remove("on")}
+}
+function addChatMsg(m){
+  const box=$("#chatMsgs");
+  const d=document.createElement("div");
+  d.className="cmsg"+(m.p===myIdx?" me":"");
+  if(m.p!==myIdx){const b=document.createElement("b");b.textContent=m.nm||"?";d.appendChild(b)}
+  const t=document.createElement("span");t.textContent=m.x;d.appendChild(t);
+  box.appendChild(d);
+  while(box.children.length>80)box.removeChild(box.firstChild);
+  box.scrollTop=box.scrollHeight;
+  showBubble(m);
+  if(!$("#chatPanel").classList.contains("on")&&m.p!==myIdx){
+    unread++;
+    const bd=$("#chatBadge");bd.textContent=unread>9?"9+":String(unread);bd.style.display="block";
+    tone(540,0.06,0.12);
+  }
+}
+const bubbles={};
+function showBubble(m){
+  if(!lastV||lastV.phase==="lobby")return;
+  const me=m.p===myIdx;
+  const anchor=me?$("#hand"):document.querySelector('.opp[data-j="'+m.p+'"]');
+  if(!anchor)return;
+  if(bubbles[m.p]){try{bubbles[m.p].remove()}catch(e){}delete bubbles[m.p]}
+  const b=document.createElement("div");
+  b.className="cbubble";
+  b.textContent=m.x.length>70?m.x.slice(0,70)+"…":m.x;
+  document.body.appendChild(b);
+  const r=anchor.getBoundingClientRect();
+  const bw=b.offsetWidth;
+  let x=me?(r.left+r.width/2-bw/2):(r.left+4);
+  if(x+bw>innerWidth-8)x=innerWidth-8-bw;
+  if(x<8)x=8;
+  b.style.left=x+"px";
+  if(!me&&r.top<64){
+    b.style.top=(r.bottom+10)+"px";
+    b.classList.add("down");
+  }else{
+    b.style.top=(r.top-8)+"px";
+    b.style.transform="translateY(-100%)";
+  }
+  requestAnimationFrame(()=>b.classList.add("show"));
+  bubbles[m.p]=b;
+  setTimeout(()=>{
+    b.classList.remove("show");
+    setTimeout(()=>{try{b.remove()}catch(e){}if(bubbles[m.p]===b)delete bubbles[m.p]},220);
+  },3500);
+}
+function hostChat(pi,x){
+  x=String(x||"").trim().slice(0,200);
+  if(!x||!G||!G.players[pi])return;
+  const m={t:"cmsg",p:pi,nm:G.players[pi].name,x:x};
+  addChatMsg(m);
+  conns.forEach(c=>{if(c&&c.open){try{c.send(m)}catch(e){}}});
+}
+function sendChat(){
+  const i=$("#chatInp");
+  const x=i.value.trim();
+  if(!x)return;
+  i.value="";
+  send({t:"chat",x:x});
+}
+
+/* ================= Ovozli chat (faqat 2 kishilik) ================= */
+let micOn=false,spkOn=true,localStream=null,mediaConn=null,voiceEligible=false;
+const remoteAudio=new Audio();
+remoteAudio.autoplay=true;
+function updateVoiceUI(){
+  const showFloat=voiceEligible&&myIdx>=0&&!$("#chatPanel").classList.contains("on");
+  $("#voiceBar").classList.toggle("on",showFloat);
+  $("#vhWrap").style.display=voiceEligible?"flex":"none";
+  ["vMic","vhMic"].forEach(id=>{
+    const b=$("#"+id);if(!b)return;
+    b.textContent="🎤";
+    b.classList.remove("act","offR");
+    if(localStream)b.classList.add(micOn?"act":"offR");
+  });
+  ["vSpk","vhSpk"].forEach(id=>{
+    const b=$("#"+id);if(!b)return;
+    b.textContent=spkOn?"🔊":"🔇";
+    b.classList.toggle("act",spkOn&&!!localStream);
+    b.classList.toggle("offR",!spkOn);
+  });
+}
+function wireCall(call){
+  mediaConn=call;
+  call.on("stream",st=>{
+    remoteAudio.srcObject=st;
+    remoteAudio.muted=!spkOn;
+    remoteAudio.play().catch(()=>{});
+  });
+  call.on("close",()=>{if(mediaConn===call)mediaConn=null});
+  call.on("error",()=>{if(mediaConn===call)mediaConn=null});
+}
+function remoteVoiceId(){
+  if(isHost){const c=conns[1];return c?c.peer:null}
+  return roomCode?("uz108-"+roomCode):null;
+}
+async function toggleMic(){
+  if(!voiceEligible){toast("Ovozli chat faqat 2 kishilik o'yinda");return}
+  if(!peer)return;
+  if(!localStream){
+    try{localStream=await navigator.mediaDevices.getUserMedia({audio:true})}
+    catch(e){toast("Mikrofonga ruxsat berilmadi");return}
+    micOn=true;
+    const rid=remoteVoiceId();
+    if(rid){
+      try{mediaConn&&mediaConn.close()}catch(e){}
+      try{wireCall(peer.call(rid,localStream))}catch(e){}
+    }
+  }else{
+    micOn=!micOn;
+    localStream.getAudioTracks().forEach(t=>t.enabled=micOn);
+  }
+  updateVoiceUI();
+}
+function toggleSpk(){
+  spkOn=!spkOn;
+  remoteAudio.muted=!spkOn;
+  remoteAudio.play().catch(()=>{});
+  updateVoiceUI();
+}
+function stopVoice(){
+  try{mediaConn&&mediaConn.close()}catch(e){}
+  mediaConn=null;
+  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+  micOn=false;spkOn=true;voiceEligible=false;
+  remoteAudio.srcObject=null;
+  updateVoiceUI();
+}
+
+/* ================= Wiring ================= */
+$("#btnCreate").addEventListener("click",createRoom);
+$("#btnAI").addEventListener("click",()=>{if(getName())$("#mAI").classList.add("on")});
+$("#btnAIClose").addEventListener("click",()=>$("#mAI").classList.remove("on"));
+$("#mAI").addEventListener("click",e=>{if(e.target.id==="mAI")$("#mAI").classList.remove("on")});
+const ag=$("#aiGrid");
+[2,3,4,5,6].forEach(n=>{
+  const b=document.createElement("button");
+  b.className="suitBtn";
+  b.innerHTML="<span>"+n+"</span>o'yinchi";
+  b.addEventListener("click",()=>{$("#mAI").classList.remove("on");startAiGame(n)});
+  ag.appendChild(b);
+});
+$("#btnJoin").addEventListener("click",()=>joinRoom($("#inCode").value));
+$("#inCode").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom($("#inCode").value)});
+$("#btnShare").addEventListener("click",()=>{
+  const url=location.origin+location.pathname+"?room="+roomCode;
+  if(navigator.share){navigator.share({title:"108 o'yini",text:"Xona kodi: "+roomCode,url}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast("Havola nusxalandi")).catch(()=>prompt("Havola:",url))}
+  else prompt("Havola:",url);
+});
+$("#selMax").addEventListener("change",()=>{
+  if(!isHost||!G)return;
+  const val=+$("#selMax").value;
+  if(val<G.players.length){toast("Xonada "+G.players.length+" o'yinchi bor");$("#selMax").value=String(G.max);return}
+  G.max=val;push();
+});
+$("#btnStart").addEventListener("click",()=>send({t:"start"}));
+[["r6","six"],["rkq","kq"],["rdq","dq"]].forEach(pr=>{
+  $("#"+pr[0]).addEventListener("change",()=>{
+    if(isHost&&G&&G.phase==="lobby"){G.rules[pr[1]]=$("#"+pr[0]).checked;push()}
+  });
+});
+$("#btnDraw").addEventListener("click",()=>send({t:"draw"}));
+$("#stockZone").addEventListener("click",()=>{
+  if(lastV&&lastV.phase==="playing"&&lastV.turn===lastV.me&&!lastV.await&&lastV.pending===0&&!lastV.hasDrawn)send({t:"draw"});
+});
+$("#btnPass").addEventListener("click",()=>send({t:"pass"}));
+$("#btnPen").addEventListener("click",()=>send({t:"pen"}));
+$("#btnNext").addEventListener("click",()=>send({t:"next"}));
+$("#btnAgain").addEventListener("click",()=>send({t:"again"}));
+$("#chatFab").addEventListener("click",()=>{
+  const p=$("#chatPanel");
+  const on=!p.classList.contains("on");
+  p.classList.toggle("on",on);
+  if(on){unread=0;$("#chatBadge").style.display="none";setTimeout(()=>{try{$("#chatInp").focus()}catch(e){}},60)}
+  updateVoiceUI();
+});
+$("#chatClose").addEventListener("click",()=>{$("#chatPanel").classList.remove("on");updateVoiceUI()});
+$("#chatSend").addEventListener("click",sendChat);
+$("#chatInp").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+$("#vMic").addEventListener("click",toggleMic);
+$("#vhMic").addEventListener("click",toggleMic);
+$("#vSpk").addEventListener("click",toggleSpk);
+$("#vhSpk").addEventListener("click",toggleSpk);
+$("#btnRules").addEventListener("click",()=>$("#mRules").classList.add("on"));
+$("#btnRulesClose").addEventListener("click",()=>$("#mRules").classList.remove("on"));
+$("#mRules").addEventListener("click",e=>{if(e.target.id==="mRules")$("#mRules").classList.remove("on")});
+
+const sg=$("#suitGrid");
+SUITS.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="suitBtn"+(ISRED[s]?" red":"");
+  b.innerHTML="<span>"+SYM[s]+"</span>"+SNAME[s];
+  b.addEventListener("click",()=>{$("#mSuit").classList.remove("on");send({t:"suit",s})});
+  sg.appendChild(b);
+});
+
+const rp=new URLSearchParams(location.search).get("room");
+if(rp){$("#inCode").value=rp.toUpperCase().slice(0,4);$("#inName").focus()}
+</script>
+</body>
+</html>
